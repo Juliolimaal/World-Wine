@@ -1,5 +1,10 @@
+# Angular / Node
 node_modules/
 dist/
 .angular/
-.env
-.env.local
+
+# Java / Spring Boot / Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
