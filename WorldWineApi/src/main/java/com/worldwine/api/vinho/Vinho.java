@@ -1,13 +1,18 @@
+
 package com.worldwine.api.vinho;
 
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
+
 import com.fasterxml.jackson.annotation.JsonView;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,8 +22,9 @@ import lombok.ToString;
 /**
  * Entidade JPA: cada instância corresponde a uma linha da tabela "wines".
  */
+
 @Entity
-@Table(name = "wines")
+@Table(name = "products")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -31,31 +37,36 @@ public class Vinho {
     @JsonView(Views.Resumo.class)
     private Long id;
 
-    @Column(length = 100, nullable = false)
+    @Column(nullable = false, unique = true)
     @JsonView(Views.Resumo.class)
     private String name;
 
-    @Column(length = 150)
+    @Column(nullable = false)
     @JsonView(Views.Resumo.class)
-    private String subtitle;
+    private String subtitle = "";
 
-    @Column(length = 600)
+    @Column(nullable = false, columnDefinition = "TEXT")
     @JsonView(Views.Resumo.class)
-    private String description;
+    private String description = "";
 
     @Column(precision = 10, scale = 2, nullable = false)
     @JsonView(Views.Resumo.class)
     private BigDecimal price;
 
-    @Column(length = 20, nullable = false)
+    @Column(length = 50, nullable = false)
     @JsonView(Views.Resumo.class)
-    private String category; // "red", "white" ou "rose"
+    private String category;
 
-    @Column(length = 300)
+    @Column(nullable = false, columnDefinition = "TEXT")
     @JsonView(Views.Resumo.class)
-    private String image;
+    private String image = "";
 
-    @Column(length = 80)
+    @Column(nullable = false)
     @JsonView(Views.Resumo.class)
-    private String region;
+    private String region = "";
+
+    @Column(name = "created_at", nullable = false,
+            insertable = false, updatable = false)
+    @JsonView(Views.Resumo.class)
+    private OffsetDateTime createdAt;
 }
